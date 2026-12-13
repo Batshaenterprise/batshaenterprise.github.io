@@ -1,0 +1,19 @@
+/* Contact only: a one-time entrance without decorative clutter. */
+@media (prefers-reduced-motion: no-preference) {
+  .contact-page .contact-kicker,
+  .contact-page .contact-copy h1,
+  .contact-page .contact-copy > p:last-child {
+    animation: bat-contact-rise .55s cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+  .contact-page .contact-copy h1 { animation-delay: .07s; }
+  .contact-page .contact-copy > p:last-child { animation-delay: .14s; }
+  .contact-page .contact-media {
+    animation: bat-contact-photo .8s cubic-bezier(.22, 1, .36, 1) .09s backwards;
+  }
+}
+@keyframes bat-contact-rise {
+  from { opacity: 0; transform: translateY(10px); }
+}
+@keyframes bat-contact-photo {
+  from { opacity: 0; transform: translateY(14px) scale(.985); }
+}

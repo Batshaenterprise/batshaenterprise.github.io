@@ -6,6 +6,11 @@
   <title>Learners | Batshas Holdings & Enterprises</title>
   <link rel="icon" type="image/png" href="assets/img/icon.png">
   <link rel="stylesheet" href="css/main.css">
+<meta name="bat-public-site" content="true">
+<link rel="canonical" href="https://batshaenterprise.co.za/learners.html">
+<script defer src="js/portal-bridge.js"></script>
+<meta name="description" content="Find training opportunities in North West and access the Batshas learner portal to create or update your profile.">
+<link rel="stylesheet" href="css/portal-bridge.css">
 </head>
 <body class="subpage-anticlockwise">
   <header class="site-header">
@@ -15,7 +20,6 @@
         <span class="brand-text">Batshas Holdings <span class="brand-break">& Enterprises</span></span>
       </a>
       <div class="nav-links">
-        <a href="index.html">Home</a>
         <a href="about.html">About</a>
         <a href="services.html">Services</a>
         <a href="compliance.html">Compliance</a>
@@ -33,10 +37,19 @@
           <span class="learner-eyebrow">Skills Development</span>
           <h1>Training Opportunities for Learners</h1>
           <p><strong>Your learner profile is your opportunity file.</strong> The learner portal helps us collect and update information about people who want to be considered for training opportunities.</p>
-          <div class="learner-overview">
+          <div class="learner-actions">
+            <a href="https://batshas-learner-portal.onrender.com/login.html" class="btn learner-portal-cta" aria-describedby="portal-wait">Access Learner Portal</a>
+            <div class="portal-wait"><p id="portal-wait" role="status" aria-live="polite"></p><a id="portal-direct" href="https://batshas-learner-portal.onrender.com/login.html" hidden>Open portal now</a></div>
+          </div>
+        </div>
+        <figure class="learner-media">
+          <img src="assets/img/learners-young-training.png" alt="Young African learners working together in a skills training room">
+        </figure>
+      </div>
+      <div class="learner-overview">
             <article class="learner-card" data-step="01">
               <strong>Create your profile</strong>
-              <p>Register once with your username, phone number, and secure password.</p>
+              <p>Create a profile with Google or a personal Microsoft account. Batshas never stores your password.</p>
             </article>
             <article class="learner-card" data-step="02">
               <strong>Keep details current</strong>
@@ -51,14 +64,6 @@
               <p>Your information is kept by our Project Coordination Unit and used when programmes open.</p>
             </article>
           </div>
-          <div class="learner-actions">
-            <a href="login.html" class="btn learner-portal-cta">Access Learner Portal</a>
-          </div>
-        </div>
-        <figure class="learner-media">
-          <img src="assets/img/learners-young-training.png" alt="Young African learners working together in a skills training room">
-        </figure>
-      </div>
 
       <div class="learner-process">
         <aside class="learner-note">
@@ -88,3 +93,5 @@
   <script src="js/main.js"></script>
 </body>
 </html>
+
+

@@ -5,9 +5,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Home | Batshas Holdings & Enterprises</title>
+  <meta name="description" content="Skills training, enterprise support and community development from Batshas Holdings and Enterprises.">
   <link rel="icon" type="image/png" href="assets/img/icon.png">
   <link rel="preload" as="image" href="assets/img/home-skills-community-owned.png">
   <link rel="stylesheet" href="css/main.css">
+<meta name="bat-public-site" content="true">
+<link rel="canonical" href="https://batshaenterprise.co.za/">
+<script defer src="js/portal-bridge.js"></script>
 </head>
 
 <body>
@@ -16,7 +20,7 @@
       <a href="index.html" class="brand brand-nav"><img class="brand-icon" src="assets/img/icon.png"
           alt="Batshas Holdings & Enterprises"><span class="brand-text">Batshas Holdings <span class="brand-break">&
             Enterprises</span></span></a>
-      <div class="nav-links"><a href="index.html" class="active">Home</a>
+      <div class="nav-links">
         <a href="about.html">About</a>
         <a href="services.html">Services</a>
         <a href="compliance.html">Compliance</a>
@@ -29,6 +33,17 @@
   <main>
     <section class="hero">
       <div class="hero-top">
+        <svg class="bat-mountains" viewBox="0 0 1440 290" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="bat-ridge-back" x2="0" y2="1"><stop stop-color="#c8deed" stop-opacity=".58"/><stop offset="1" stop-color="#e1edf5" stop-opacity=".38"/></linearGradient>
+            <linearGradient id="bat-ridge-mid" x2="0" y2="1"><stop stop-color="#b4cee2" stop-opacity=".66"/><stop offset="1" stop-color="#e4eef6" stop-opacity=".61"/></linearGradient>
+            <linearGradient id="bat-ridge-front" x2="0" y2="1"><stop stop-color="#a6c1d5" stop-opacity=".76"/><stop offset="1" stop-color="#e9f1f7" stop-opacity=".88"/></linearGradient>
+          </defs>
+          <path class="bat-ridge-far" fill="url(#bat-ridge-back)" d="M-80 245 58 175 139 159 215 204 285 162 375 94 463 42 508 70 566 145 632 177 707 162 789 108 885 139 978 161 1086 92 1169 30 1241 70 1307 142 1416 153 1520 197V310H-80Z"/>
+          <path class="bat-ridge-middle" fill="url(#bat-ridge-mid)" d="M-90 251 49 198 135 185 230 215 312 208 391 169 479 129 566 175 647 191 736 164 828 105 874 73 937 116 1001 176 1101 181 1181 147 1269 124 1354 177 1530 192V310H-90Z"/>
+          <path class="bat-ridge-near" fill="url(#bat-ridge-front)" d="M-95 270 41 235 122 250 216 218 300 238 411 242 525 210 612 220 677 192 742 176 828 221 918 249 1013 222 1118 223 1204 187 1266 170 1340 205 1532 225V310H-95Z"/>
+          <path fill="none" stroke="#739db8" stroke-opacity=".32" stroke-width="1.3" d="M-95 270 41 235 122 250 216 218 300 238 411 242 525 210 612 220 677 192 742 176 828 221 918 249 1013 222 1118 223 1204 187 1266 170 1340 205 1532 225"/>
+        </svg>
         <nav class="hero-nav" aria-label="Landing page navigation">
           <a href="about.html">About</a>
           <a href="services.html">Services</a>
@@ -37,26 +52,28 @@
           <a href="projects.html">Projects</a>
           <a href="contact.html">Contact</a>
         </nav>
-        <div class="hero-flock" aria-hidden="true">
-          <span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <div class="hero-pathway" aria-hidden="true"><span class="path-line"></span><span
-            class="path-pulse"></span><span class="path-node node-training"><i>01</i><b>Training</b></span><span
-            class="path-node node-cert"><i>02</i><b>Skills</b></span><span
-            class="path-node node-enterprise"><i>03</i><b>Opportunity</b></span><span
-            class="path-node node-impact"><i>04</i><b>Impact</b></span></div>
+        <div class="hero-flock bat-real-flock" aria-hidden="true"><svg class="bat-cloud-matte" width="0" height="0" aria-hidden="true" focusable="false"><defs><filter id="bat-photo-cloud" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.86 0 0 .11 .02 0 .89 0 .09 .02 0 0 .92 .07 .02 4.4 0.82 -4.4 0 -.11"/></filter></defs></svg><span class="bat-cloud" aria-hidden="true"></span><span class="bat-cloud" aria-hidden="true"></span><span class="bat-cloud" aria-hidden="true"></span><span class="bat-cloud" aria-hidden="true"></span><canvas class="bat-sky-birds" aria-hidden="true"></canvas></div>
+        <div class="bat-journey-map bat-journey-desktop" role="group" aria-label="Pathway from training to impact">
+          <svg class="bat-journey-graph" aria-hidden="true" focusable="false"><path class="bat-graph-guide"/><path class="bat-graph-trail"/><circle r="4"/></svg>
+          <ol><li><button type="button" data-stage="Start with practical learning and support that fits the work you want to do." aria-pressed="false"><span class="bat-stop-name" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 8l9-4 9 4-9 4-9-4z M6 10v5c3 3 9 3 12 0v-5"/></svg></span><strong>Training</strong></button></li><li><button type="button" data-stage="Build confidence by practising what you learn and applying it to real tasks." aria-pressed="false"><span class="bat-stop-name" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 18l5-5 4 3 7-9 M16 7h4v4"/></svg></span><strong>Skills</strong></button></li><li><button type="button" data-stage="Explore a next step towards employment, enterprise or further training." aria-pressed="false"><span class="bat-stop-name" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 20V4h12v16 M5 20h15 M12 12h.01"/></svg></span><strong>Opportunity</strong></button></li><li><button type="button" data-stage="Put your skills to work for yourself and the community around you." aria-pressed="false"><span class="bat-stop-name" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 20c-5-3-8-6-8-10a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 4-3 7-8 10Z"/></svg></span><strong>Impact</strong></button></li></ol>
+          <div class="bat-stage-content" aria-live="off"><strong>Training</strong><p>Start with practical learning and support that fits the work you want to do.</p></div>
+        </div>
         <div class="hero-inner">
-          <div class="hero-copy"><img class="hero-logo" src="assets/img/logo.png" alt="Batshas Holdings & Enterprises">
+          <div class="hero-copy"><h1 class="bat-sr-only">Batshas Holdings &amp; Enterprises</h1><img class="hero-logo" src="assets/img/logo.png" alt="Batshas Holdings & Enterprises">
             <p>Accessible training, enterprise support, and community-focused development for people ready to grow their
               future.</p>
             <div class="hero-values">Empowerment | Integrity | Inclusivity | Innovation | Collaboration</div>
-            <div class="hero-pathway-mobile" aria-hidden="true"><span class="mobile-path-line"></span><span
-                class="mobile-path-pulse"></span><span><i>01</i><b>Training</b></span><span><i>02</i><b>Skills</b></span><span><i>03</i><b>Opportunity</b></span><span><i>04</i><b>Impact</b></span>
-            </div>
+            <div class="bat-journey-map bat-journey-compact" role="group" aria-label="Pathway from training to impact">
+          <svg class="bat-journey-graph" aria-hidden="true" focusable="false"><path class="bat-graph-guide"/><path class="bat-graph-trail"/><circle r="4"/></svg>
+          <ol><li><button type="button" data-stage="Start with practical learning and support that fits the work you want to do." aria-pressed="false"><span class="bat-stop-name" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 8l9-4 9 4-9 4-9-4z M6 10v5c3 3 9 3 12 0v-5"/></svg></span><strong>Training</strong></button></li><li><button type="button" data-stage="Build confidence by practising what you learn and applying it to real tasks." aria-pressed="false"><span class="bat-stop-name" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 18l5-5 4 3 7-9 M16 7h4v4"/></svg></span><strong>Skills</strong></button></li><li><button type="button" data-stage="Explore a next step towards employment, enterprise or further training." aria-pressed="false"><span class="bat-stop-name" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 20V4h12v16 M5 20h15 M12 12h.01"/></svg></span><strong>Opportunity</strong></button></li><li><button type="button" data-stage="Put your skills to work for yourself and the community around you." aria-pressed="false"><span class="bat-stop-name" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 20c-5-3-8-6-8-10a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 4-3 7-8 10Z"/></svg></span><strong>Impact</strong></button></li></ol>
+          <div class="bat-stage-content" aria-live="off"><strong>Training</strong><p>Start with practical learning and support that fits the work you want to do.</p></div>
+        </div>
             <div class="hero-actions">
               <a href="learners.html" class="btn btn-red">Learner Portal</a>
               <a href="about.html" class="btn">Discover More</a></div>
           </div>
         </div>
+        
       </div>
       <div class="hero-bottom">
         <div class="intro-grid"><img
@@ -105,10 +122,13 @@
     <div class="footer-meta">
       <span>Batshas Holdings and Enterprises (Pty) Ltd</span>
       <span>&copy; 2024</span>
+      <button type="button" class="bat-sky-quiet" data-sky-motion aria-pressed="true" hidden>Sky motion on</button>
+      <small class="bat-art-credit">Cloud photograph: <a href="https://commons.wikimedia.org/wiki/File:Eilenburg_Hainichen_Himmel.jpg">Joeb07</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</small>
     </div>
   </div>
 </footer>
   </main>
+  <script src="js/batshas-sky.js"></script>
   <script src="js/main.js"></script>
 </body>
 

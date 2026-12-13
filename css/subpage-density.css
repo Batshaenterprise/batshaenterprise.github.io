@@ -1,0 +1,78 @@
+/* Compact public subpages. Keep the home page and sign-in composition independent. */
+main > .page-section:is(.services-page,.compliance-page,.projects-page,.contact-page,.learner-section,:has(> .about-grid)) {
+  --subpage-gap: clamp(1.25rem, 3.2vw, 2.5rem);
+  padding-block: clamp(1.25rem, 2.8vw, 2.25rem);
+}
+.page-section:is(.services-page,.compliance-page,.projects-page,.contact-page,.learner-section) > :is(.services-hero,.compliance-hero,.projects-hero,.contact-hero,.learner-hero),
+.page-section > .about-grid { margin-block-start:0; }
+.page-section.services-page .services-hero { margin-block-end:var(--subpage-gap); }
+.page-section.services-page .service-journey { gap:var(--subpage-gap); }
+.page-section.services-page .service-entry { padding-block-start:var(--subpage-gap); }
+.page-section.services-page .service-media img,
+.page-section.projects-page .projects-media img,
+.page-section.contact-page .contact-media img { aspect-ratio:16 / 10; }
+.page-section.compliance-page > .compliance-learning,
+.page-section.projects-page > :is(.project-focus-grid,.empty-projects),
+.page-section.contact-page > .contact-layout,
+.page-section.learner-section > .learner-process,
+.page-section > .about-grid + .why { margin-block-start:var(--subpage-gap); }
+.page-section.compliance-page .compliance-panel,
+.page-section.projects-page .empty-projects,
+.page-section.contact-page .contact-layout,
+.page-section > .about-grid + .why { padding-block-start:var(--subpage-gap); }
+.page-section.projects-page .project-focus { min-height:0; padding-block:1.1rem; }
+.page-section.projects-page .project-focus h2 { margin-block-start:0; }
+.page-section.learner-section .learner-hero { align-items:center; }
+.page-section.learner-section .learner-copy h1 { font-size:clamp(2.05rem,4.25vw,3.55rem); }
+.page-section.learner-section .learner-copy p,
+.page-section.learner-section .learner-card p { text-align:start; }
+.page-section.learner-section .learner-actions { margin-block-start:1.1rem; }
+.page-section.learner-section .learner-actions .learner-portal-cta { min-height:46px; }
+.page-section.learner-section .learner-media img { aspect-ratio:16 / 10; }
+.page-section.learner-section > .learner-overview { margin-block-start:var(--subpage-gap); }
+.page-section.learner-section .learner-card { min-height:0; padding:1rem; }
+@media(min-width:901px) {
+  .page-section.learner-section > .learner-overview { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .page-section.learner-section .learner-overview .learner-card { border-bottom:0; }
+  .page-section.learner-section .learner-overview .learner-card:not(:last-child) { border-right:1px solid #dbe3ee; }
+}
+@media(max-width:640px) {
+  .page-section > .about-grid,
+  .page-section:is(.projects-page,.contact-page,.learner-section) > :is(.projects-hero,.contact-hero,.learner-hero) { gap:1.2rem; }
+  .page-section > .about-grid .about-copy { grid-row:1; }
+  .page-section > .about-grid img { aspect-ratio:16 / 10; object-fit:cover; }
+  .page-section.services-page .service-entry { gap:.85rem; }
+  .page-section.services-page .service-path li,
+  .page-section.compliance-page .status-flow li { min-height:0; }
+  .page-section.learner-section > .learner-overview { grid-template-columns:1fr; }
+  .page-section.learner-section .learner-overview .learner-card { border-right:0; border-bottom:1px solid #dbe3ee; }
+  .page-section.learner-section .learner-overview .learner-card:last-child { border-bottom:0; }
+}
+.page-section:has(> .about-grid) > .about-grid { margin-block-start:0; }
+.page-section.compliance-page .compliance-panel { padding-block-start:min(var(--subpage-gap),1.75rem); }
+@media(max-width:640px) {
+  .page-section:is(.services-page,.compliance-page) :is(.services-hero,.compliance-hero) { gap:1rem; }
+  .page-section:is(.services-page,.compliance-page) :is(.services-path,.compliance-signal) {
+    grid-template-columns:repeat(4,minmax(0,1fr)); gap:.12rem; margin:0; padding:0; width:100%;
+  }
+  .page-section:is(.services-page,.compliance-page) :is(.services-path,.compliance-signal)::before {
+    inset:.55rem 12.5% auto; width:auto; height:2px; background:linear-gradient(90deg,var(--blue),var(--green),var(--yellow),var(--red));
+  }
+  .page-section:is(.services-page,.compliance-page) :is(.services-path,.compliance-signal) span {
+    padding:1.35rem 0 .15rem; line-height:1.2; text-align:center; font-size:clamp(.68rem,3.1vw,.85rem);
+  }
+  .page-section:is(.services-page,.compliance-page) :is(.services-path,.compliance-signal) span::before {
+    top:.15rem; left:50%; width:.8rem; height:.8rem; transform:translateX(-50%);
+  }
+}
+/* Tablet / short landscape has room for copy beside the image, not full-width stacked photos. */
+@media(min-width:700px) and (max-width:900px) {
+  .page-section.services-page .service-entry {
+    grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:clamp(1rem,3vw,2rem); align-items:center;
+  }
+  .page-section.services-page .service-copy h2 { font-size:clamp(1.45rem,3.2vw,2rem); }
+}
+
+/* Let the compliance sequence sit on the page rather than on a framed element. */
+.page-section.compliance-page .compliance-signal{background:transparent;border:0;border-radius:0;box-shadow:none}
+body:not(.is-home-page) .compliance-signal span::before{border:0;box-shadow:none}
