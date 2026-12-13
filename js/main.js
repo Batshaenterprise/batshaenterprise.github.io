@@ -24,7 +24,10 @@
   const menuLinks = nav?.querySelector(".nav-links");
   function playLogoCube(mark) {
     if (!window.DOMMatrix) return;
-    const animate= Boolean(mark.animate) && matchMedia("(prefers-reduced-motion: no-preference)").matches;
+    const mobileBanner = mark.classList.contains("bat-large-mark") && matchMedia("(max-width: 640px), (pointer: coarse)").matches;
+    const animate = Boolean(mark.animate)
+      && matchMedia("(prefers-reduced-motion: no-preference)").matches
+      && (!mobileBanner || scrollY <= 1);
     const scene = document.createElement("span");
     scene.className = "bat-cube-scene";
     scene.setAttribute("aria-hidden", "true");
@@ -95,7 +98,16 @@
     };
     const green=makeFace(faces.find(face=>face[0]==="left"));
     scene.append(green);
+    const startScrollY = scrollY;
+    const stopOnScroll = () => {
+      if (Math.abs(scrollY - startScrollY) <= 1) return;
+      // Keep the mobile banner stable while its page is moving.
+      scene.getAnimations({subtree:true}).forEach(animation => animation.cancel());
+      buildSolved();
+    };
     const buildSolved = () => {
+      if (mobileBanner) removeEventListener("scroll", stopOnScroll);
+      if (scene.classList.contains("bat-cube-solved")) return;
       scene.replaceChildren(green,...faces.filter(face=>face[0]!=="left").map(makeFace));
       scene.classList.add("bat-cube-solved");
     };
@@ -105,6 +117,13 @@
       destination.append(scene);
       mark.classList.add("bat-cube-present");
       if (animate) {
+        if (mobileBanner) {
+          addEventListener("scroll", stopOnScroll, {passive:true});
+          if (Math.abs(scrollY - startScrollY) > 1) {
+            buildSolved();
+            return;
+          }
+        }
         scene.animate([
           {transform:"rotateX(-20deg) rotateY(31deg)"},
           {transform:"rotateX(-27deg) rotateY(24deg)",offset:.45},
