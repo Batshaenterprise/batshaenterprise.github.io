@@ -1,9 +1,65 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Privacy | Batshas Holdings & Enterprises</title><link rel="icon" type="image/png" href="assets/img/icon.png"><link rel="stylesheet" href="css/site.bundle.css"><meta name="description" content="Read about privacy for the Batshas website and learner portal.">
-<meta name="bat-public-site" content="true">
-<link rel="canonical" href="https://batshaenterprise.co.za/privacy.html">
+<html lang="en-ZA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy | Batshas Holdings &amp; Enterprises</title>
+  <link rel="icon" type="image/png" href="assets/img/icon.png">
+  <link rel="stylesheet" href="css/site.bundle.css">
+  <meta name="description" content="What happens to your information when you visit our website, contact Batshas or sign in to the learner portal.">
+  <meta name="bat-public-site" content="true">
+  <link rel="canonical" href="https://batshaenterprise.co.za/privacy.html">
+  <style>
+    body.bat-law { background:#fff; color:#142d4c; }
+    .law-banner { background:linear-gradient(113deg,#f2f7ff 15%,#e5f0ff); border-bottom:1px solid #d4e4f8; }
+    .law-wrap { width:min(1090px,calc(100% - 3rem)); margin-inline:auto; }
+    .law-banner .law-wrap { display:flex; align-items:center; justify-content:space-between; gap:2rem; padding-block:clamp(2rem,5vw,3.8rem); }
+    .law-kicker,.law-date { display:flex; gap:.6rem; align-items:center; font-weight:650; }
+    .law-banner .law-kicker { margin:0; letter-spacing:.14em; text-transform:uppercase; font-size:.75rem; color:#1555ad; }
+    .law-kicker::before { content:""; height:3px; width:1.75rem; border-radius:3px; background:#145bc5; }
+    .law-banner h1 { color:#112e55; font-size:clamp(2.45rem,5vw,4.1rem); font-weight:800; letter-spacing:-.048em; line-height:1.06; margin:.72rem 0 1rem; }
+    .law-intro { max-width:59ch; margin:0; color:#345270; font-size:clamp(1rem,1.7vw,1.13rem); line-height:1.6; }
+    .law-date { margin:1.2rem 0 0; color:#345270; font-size:.875rem; }
+    .law-mark { width:clamp(6rem,12vw,8.5rem); flex:none; margin-right:5%; padding:1.75rem; color:#145bc5; background:#ffffffdc; border:1px solid white; border-radius:28%; box-shadow:0 .8rem 2.5rem #145bc518; }
+    .law-grid { display:grid; grid-template-columns:minmax(14rem,17.5rem) minmax(0,1fr); gap:clamp(2.5rem,6vw,5.5rem); align-items:start; padding-block:clamp(2rem,5vw,3.7rem) 5rem; }
+    .law-toc { position:sticky; top:calc(var(--nav-offset,84px) + 1rem); max-height:calc(100dvh - 8rem); overflow:auto; padding:.25rem 1.2rem .6rem 0; }
+    .law-toc h2 { margin:0 0 1rem; font-size:.8rem; font-weight:750; color:#48617d; letter-spacing:.1em; text-transform:uppercase; }
+    .law-toc ol { list-style:none; padding:0; margin:0; }
+    .law-toc a { display:flex; gap:.7rem; align-items:baseline; color:#213e61; padding:.58rem .3rem; font-size:.94rem; font-weight:600; line-height:1.38; border-bottom:1px solid #e4edf7; text-decoration:none; }
+    .law-toc a:hover,.law-toc a:focus-visible { color:#104eac; background:#f2f7ff; }
+    .law-toc span,.law-entry span { font-variant-numeric:tabular-nums; color:#145bc5; font-weight:700; }
+    .law-entry { scroll-margin-top:1.8rem; padding-bottom:1.8rem; }
+    .law-entry + .law-entry { border-top:1px solid #d9e3ef; padding-top:1.9rem; }
+    .law-entry h2 { display:flex; align-items:baseline; gap:.75rem; margin:0 0 .9rem; color:#122f52; letter-spacing:-.025em; font-weight:750; font-size:clamp(1.32rem,2.25vw,1.7rem); line-height:1.24; }
+    .law-entry h2 span { font-size:.95rem; letter-spacing:.01em; }
+    .law-entry:target h2 { color:#104ea6; }
+    .law-entry p { margin:0; color:#334d67; font-size:1.035rem; line-height:1.73; }
+    .law-entry p+p { margin-top:.8rem; }
+    .law-copy a { color:#1055af; text-decoration:underline; text-underline-offset:.2em; font-weight:650; overflow-wrap:anywhere; }
+    .law-end { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; background:#f0f6ff; border-radius:1rem; padding:1rem 1.4rem; }
+    .law-end a { padding:.4rem 0; }
+    .law-wrap a:focus-visible { outline:3px solid #1360be; outline-offset:3px; }
+    @media(max-width:800px) {
+      .law-wrap { width:calc(100% - 2.25rem); }
+      .law-grid { display:block; padding-block:1.6rem 3rem; }
+      .law-mark { display:none; }
+      .law-toc { position:static; max-height:none; overflow:visible; padding:0; margin:0 0 2rem; }
+      .law-toc a { min-height:44px; padding:.7rem .2rem; }
+      .law-entry p { font-size:1rem; }
+      .law-entry h2 { gap:.5rem; }
+    }
+    @media print {
+      .site-header,.bat-mobile-dock,.law-toc,.law-mark,.law-end,.footer,.skip-to-main { display:none!important; }
+      .law-grid { display:block; padding-top:1.25rem; }
+      .law-wrap { width:100%; }
+      .law-banner .law-wrap { padding:0 0 1rem; }
+      .law-entry h2 { break-after:avoid; }
+      .law-entry p { widows:3; orphans:3; font-size:11pt; }
+    }
+  </style>
 </head>
-<body><header class="site-header">
+<body class="bat-law">
+<header class="site-header">
   <nav class="nav">
     <a href="index.html" class="brand brand-nav"><img class="brand-icon" src="assets/img/icon.png" alt="Batshas Holdings & Enterprises"><span class="brand-text">Batshas Holdings <span class="brand-break">& Enterprises</span></span></a>
     <div class="nav-links">
@@ -14,7 +70,90 @@
       <a href="projects.html">Projects</a>
       <a href="contact.html">Contact</a></div>
   </nav>
-</header><main><section class="page-section"><h1 class="section-title">Privacy</h1><p>This public site provides information about Batshas Holdings and Enterprises (Pty) Ltd and its programmes. Online learner profiles and document uploads are not currently open. Do not send identity or academic documents in a general enquiry.</p><p>The Contacts page includes Google Maps. When the map loads, your browser connects to Google. For information about your enquiry or to raise a privacy question, use the <a href="contact.html">Batshas contact details</a>.</p></section><footer class="footer">
+</header>
+<main id="main-content">
+  <header class="law-banner" id="top">
+    <div class="law-wrap">
+      <div>
+        <p class="law-kicker">Website &amp; learner portal</p>
+        <h1>Privacy Policy</h1>
+        <p class="law-intro">What happens to your information when you visit our website, contact Batshas or sign in to the learner portal.</p>
+        <p class="law-date">Pilot draft <span aria-hidden="true">·</span> <time datetime="2026-12-13">13 December 2026</time></p>
+      </div>
+      <svg class="law-mark" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3l8 3v5c0 5-3 8-8 11-5-3-8-6-8-11V6l8-3Z M8.5 12l2.5 2.5 4.5-5"/></svg>
+    </div>
+  </header>
+  <div class="law-wrap law-grid">
+    <nav class="law-toc" aria-labelledby="contents">
+      <h2 id="contents">On this page</h2>
+      <ol>
+        <li><a href="#who-is-responsible"><span aria-hidden="true">01</span>Who is responsible</a></li>
+        <li><a href="#browsing-and-enquiries"><span aria-hidden="true">02</span>Browsing and enquiries</a></li>
+        <li><a href="#google-sign-in-and-your-profile"><span aria-hidden="true">03</span>Google sign-in and your profile</a></li>
+        <li><a href="#cookies-and-navigation"><span aria-hidden="true">04</span>Cookies and navigation</a></li>
+        <li><a href="#why-we-process-information"><span aria-hidden="true">05</span>Why we process information</a></li>
+        <li><a href="#who-receives-information"><span aria-hidden="true">06</span>Who receives information</a></li>
+        <li><a href="#security-and-retention"><span aria-hidden="true">07</span>Security and retention</a></li>
+        <li><a href="#access-correction-and-deletion"><span aria-hidden="true">08</span>Access, correction and deletion</a></li>
+        <li><a href="#complaints-and-updates"><span aria-hidden="true">09</span>Complaints and updates</a></li>
+      </ol>
+    </nav>
+    <div class="law-copy">
+      <section class="law-entry" id="who-is-responsible">
+        <h2><span aria-hidden="true">01</span>Who is responsible</h2>
+        <p>Batshas Holdings and Enterprises (Pty) Ltd is the responsible party for the personal information we process through this website, enquiries and the learner portal. Our address is 70383, Morokweng, North West, 8614, South Africa. Call <a href="tel:+27798320743">079 832 0743</a> and ask for the person handling privacy requests.</p>
+        <p>This policy covers our public website and our limited Google sign-in pilot. Public registration is closed. We will explain any additional information required for a future application before collecting it.</p>
+      </section>
+      <section class="law-entry" id="browsing-and-enquiries">
+        <h2><span aria-hidden="true">02</span>Browsing and enquiries</h2>
+        <p>You can browse without an account. GitHub Pages hosts the public site and records visitor IP addresses for security. When you open the Contact page, the embedded map connects your browser to Google, which can receive your IP address and browser details.</p>
+        <p>If you call or email us, we use the contact details and message you provide to respond and follow up. Sharing them is voluntary. Without a way to reach you, we may be unable to reply. Please do not send identity or academic documents in a general enquiry.</p>
+      </section>
+      <section class="law-entry" id="google-sign-in-and-your-profile">
+        <h2><span aria-hidden="true">03</span>Google sign-in and your profile</h2>
+        <p>Google supplies an account identifier, your verified email address and your name when available. We use these details to check access and associate the invited account with its test profile. Your Google password stays with Google.</p>
+        <p>You can decline sign-in and continue browsing. You cannot access the pilot without the invited Google account. To save a test profile, the form requires a first name, surname, phone number, email address, province and training interest. Use fictional profile details. Uploads are disabled.</p>
+        <p>The pilot tests the profile and sign-in process. It does not select learners or decide who qualifies for training or funding.</p>
+      </section>
+      <section class="law-entry" id="cookies-and-navigation">
+        <h2><span aria-hidden="true">04</span>Cookies and navigation</h2>
+        <p>The portal uses a temporary cookie for up to 10 minutes to complete sign-in and a session cookie for up to eight hours to keep you signed in. Blocking these cookies can prevent sign-in. Sign out when you finish on a shared device.</p>
+        <p>The public website asks the portal whether you are signed in so it can display My Profile. The reply contains only a yes or no answer. The portal keeps the session cookie and profile details separate from the public site.</p>
+      </section>
+      <section class="law-entry" id="why-we-process-information">
+        <h2><span aria-hidden="true">05</span>Why we process information</h2>
+        <p>We use information to respond to requests, run and protect the pilot and comply with applicable legal duties. We rely on a lawful ground under the <a href="https://www.gov.za/documents/protection-personal-information-act" rel="noreferrer">Protection of Personal Information Act 4 of 2013 (POPIA)</a>, such as our legitimate interest in securing the service or responding to your enquiry.</p>
+        <p>Where we rely on consent, you may withdraw it for future processing. Withdrawing consent does not affect processing that was lawful before withdrawal.</p>
+      </section>
+      <section class="law-entry" id="who-receives-information">
+        <h2><span aria-hidden="true">06</span>Who receives information</h2>
+        <p>Authorised Batshas personnel may handle enquiries and support the pilot. Google supplies sign-in, GitHub Pages serves the website, Render runs the portal in Germany and MongoDB Atlas stores the test profile and session records in South Africa. We may also disclose information when the law requires it.</p>
+        <p>Some providers may process information outside South Africa. Germany applies the EU General Data Protection Regulation. Protections in other countries may differ. POPIA requires a permitted basis for a foreign transfer, such as adequate legal or contractual safeguards. Contact us to ask about the safeguards relevant to your information.</p>
+      </section>
+      <section class="law-entry" id="security-and-retention">
+        <h2><span aria-hidden="true">07</span>Security and retention</h2>
+        <p>The portal uses HTTPS, restricted sign-in and protected session cookies. If you suspect misuse, contact us promptly. If a security compromise triggers a duty to notify, we will inform the Information Regulator and affected people as required by law.</p>
+        <p>Batshas will delete the test profile when testing ends. You may delete it sooner from My Profile. Deleting the profile signs you out of the portal and leaves your Google account intact.</p>
+        <p>We keep enquiry records for as long as needed to respond and resolve follow-up issues, or longer where a lawful retention requirement applies. We then delete, destroy or de-identify the information.</p>
+      </section>
+      <section class="law-entry" id="access-correction-and-deletion">
+        <h2><span aria-hidden="true">08</span>Access, correction and deletion</h2>
+        <p>You may ask whether we hold information about you and request access, correction or deletion where the law allows. You may object to certain processing on reasonable grounds related to your circumstances. You can also edit the test profile in My Profile.</p>
+        <p>Call <a href="tel:+27798320743">079 832 0743</a> or write to Batshas at the address above. Identify the information concerned and explain your request. We may need to verify your identity before releasing or changing records. Do not send a password or sign-in code.</p>
+      </section>
+      <section class="law-entry" id="complaints-and-updates">
+        <h2><span aria-hidden="true">09</span>Complaints and updates</h2>
+        <p>You may lodge a complaint with South Africa’s Information Regulator. Use its <a href="https://inforegulator.org.za/contact-us/" rel="noreferrer">POPIA complaints process</a>, email <a href="mailto:POPIAComplaints@inforegulator.org.za">POPIAComplaints@inforegulator.org.za</a> or call <a href="tel:+27100235200">010 023 5200</a>. You may also contact us directly to resolve a concern.</p>
+        <p>We will date changes to this policy and explain material changes to the way we handle your information.</p>
+      </section>
+      <div class="law-end">
+        <a href="terms.html">Terms of use</a>
+        <a href="contact.html">Contact Batshas</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </div>
+<footer class="footer">
   <div class="footer-shell">
     <nav class="footer-links" aria-label="Footer links">
       <a href="services.html">Services</a>
@@ -28,4 +167,8 @@
       <span>&copy; 2024</span>
     </div>
   </div>
-</footer></main><script src="js/main.js"></script></body></html>
+</footer>
+</main>
+<script src="js/main.js"></script>
+</body>
+</html>
