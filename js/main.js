@@ -347,34 +347,52 @@
     const brand=nav.querySelector("a.brand[href]");
     if(brand && section==="index.html")brand.setAttribute("aria-current","page");
     menuLinks.querySelectorAll("a[href]").forEach(active);
-    const profileLink = () => {
-      const link = document.createElement("a");
-      link.href = "profile.html";
-      link.textContent = "My Profile";
-      active(link);
-      return link;
-    };
+    const profileURL = "https://portal.batshaenterprise.co.za/profile.html";
+    const desktopProfile = document.createElement("a");
+    desktopProfile.href = profileURL;
+    desktopProfile.className = "bat-profile-link";
+    desktopProfile.style.gap = ".4rem";
+    desktopProfile.style.whiteSpace = "nowrap";
+    const userPath = "M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z M4 21v-1a7 7 0 0 1 7-7h2a7 7 0 0 1 7 7v1Z";
+    const userIcon = document.createElementNS("http://www.w3.org/2000/svg","svg");
+    for (const [key,value] of Object.entries({viewBox:"0 0 24 24",width:"20",height:"20",
+      fill:"none",stroke:"currentColor","stroke-width":"1.8","stroke-linecap":"round",
+      "stroke-linejoin":"round","aria-hidden":"true",focusable:"false"})) userIcon.setAttribute(key,value);
+    const outline = document.createElementNS(userIcon.namespaceURI,"path");
+    outline.setAttribute("d",userPath);
+    userIcon.append(outline);
+    desktopProfile.append(userIcon,document.createTextNode("My Profile"));
+    if (section === "profile.html") desktopProfile.setAttribute("aria-current","page");
     let syncAccountNav = () => {};
-    const cta = document.querySelector(".learner-portal-cta");
-    const publicCtaLabel = cta?.textContent;
-    const desktopProfile = profileLink();
-    const syncSession = async () => {
+    let pendingCheck;
+    async function syncSession() {
+      pendingCheck?.abort();
+      const check = new AbortController();
+      pendingCheck = check;
+      const timeout = setTimeout(() => check.abort(),60000);
       let signedIn = false;
       try {
-        const response = await fetch("/api/portal/session", { cache:"no-store", signal:AbortSignal.timeout(4500) });
+        const response = await fetch("https://portal.batshaenterprise.co.za/api/portal/session", {
+          credentials:"include", cache:"no-store", redirect:"error", signal:check.signal
+        });
         signedIn = response.ok && (await response.json()).authenticated === true;
-      } catch {}
+      } catch {
+        // A failed check never grants access or displays a cached account.
+      } finally {
+        clearTimeout(timeout);
+      }
+      if (pendingCheck !== check) return;
+      pendingCheck = null;
       if (signedIn && !desktopProfile.isConnected) menuLinks.append(desktopProfile);
       if (!signedIn) desktopProfile.remove();
-      if (cta) {
-        cta.href = signedIn ? "profile.html" : "login.html";
-        cta.textContent = signedIn ? "My Profile" : publicCtaLabel;
-      }
       syncAccountNav(signedIn);
-    };
-    if (location.protocol !== "file:" && !document.querySelector('meta[name="bat-public-site"]')) {
+    }
+    if (location.origin === "https://batshaenterprise.co.za") {
       void syncSession();
-      addEventListener("pageshow", event => { if (event.persisted) void syncSession(); });
+      addEventListener("pageshow",event => { if (event.persisted) void syncSession(); });
+      document.addEventListener("visibilitychange",() => {
+        if (document.visibilityState === "visible") void syncSession();
+      });
     }
     if (typeof HTMLDialogElement !== "undefined" && HTMLDialogElement.prototype.showModal) {
       const icons = {
@@ -382,7 +400,7 @@
         Services: "M5 5h14v15H5z M8 9h8 M8 13h8 M8 17h5",
         Learners: "m2 9 10-5 10 5-10 5-10-5Z M6 11v5c4 3 8 3 12 0v-5",
         Projects: "M4 8h6l2 2h8v10H4z M4 8V5h6l2 3h8v2",
-        "My Profile": "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21v-2a7 7 0 0 1 7-5h2a7 7 0 0 1 7 5v2",
+        "My Profile": userPath,
         More: "M4 6h16 M4 12h16 M4 18h16",
         About: "M12 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M5 20v-2c0-3 3-5 7-5s7 2 7 5v2",
         Compliance: "m12 3 7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z M9 12l2 2 4-4",
@@ -449,7 +467,7 @@
       dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
       matchMedia("(max-width:1040px)").addEventListener("change",event => { if (!event.matches && dialog.open) dialog.close(); });
       const projectTab = item("Projects","projects.html");
-      const profileTab = item("My Profile","profile.html");
+      const profileTab = item("My Profile",profileURL);
       const extraProject = item("Projects","projects.html");
       dock.append(item("Home","index.html"),item("Services","services.html"),item("Learners","learners.html"),projectTab,more);
       syncAccountNav = signedIn => {
